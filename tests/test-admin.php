@@ -4,6 +4,8 @@ use WildWolf\WordPress\LockUser\Admin;
 
 /**
  * @covers \WildWolf\WordPress\LockUser\Admin
+ * @uses \WildWolf\WordPress\LockUser\IP_Range
+ * @uses \WildWolf\WordPress\LockUser\Utils
  */
 final class AdminTest extends WP_UnitTestCase {
 	/** @var int */

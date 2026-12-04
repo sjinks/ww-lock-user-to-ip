@@ -4,6 +4,8 @@ use WildWolf\WordPress\LockUser\Plugin;
 
 /**
  * @covers \WildWolf\WordPress\LockUser\Plugin
+ * @uses \WildWolf\WordPress\LockUser\IP_Range
+ * @uses \WildWolf\WordPress\LockUser\Utils
  */
 final class Test_Plugin extends WP_UnitTestCase /* NOSONAR */ {
 	public static function wp_login_hook(): void {
