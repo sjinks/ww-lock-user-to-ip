@@ -50,6 +50,19 @@ final class Test_Plugin extends WP_UnitTestCase /* NOSONAR */ {
 			[ [ 'fe80::2e4d:54ff:fed3:c585' ], 'fe80:00::2e4d:54ff:fed3:c585', 'wwl2uip_user_allowed' ],
 			[ [ '::FFFF:129.144.52.38' ], '129.144.52.38', 'wwl2uip_user_not_allowed_late' ],
 			[ [ '127.0.0.2' ], '127.0.0.1', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '192.0.2.10-192.0.2.20' ], '192.0.2.10', 'wwl2uip_user_allowed' ],
+			[ [ '192.0.2.10-192.0.2.20' ], '192.0.2.20', 'wwl2uip_user_allowed' ],
+			[ [ '192.0.2.10-192.0.2.20' ], '192.0.2.21', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '192.0.2.129/25' ], '192.0.2.128', 'wwl2uip_user_allowed' ],
+			[ [ '192.0.2.129/25' ], '192.0.2.127', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '0.0.0.0/0' ], '255.255.255.255', 'wwl2uip_user_allowed' ],
+			[ [ '192.0.2.1/32' ], '192.0.2.2', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '2001:db8::/127' ], '2001:db8::1', 'wwl2uip_user_allowed' ],
+			[ [ '2001:db8::/127' ], '2001:db8::2', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '2001:db8::1-2001:db8::3' ], '2001:db8::3', 'wwl2uip_user_allowed' ],
+			[ [ '::/0' ], '192.0.2.1', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '192.0.2.0/33' ], '192.0.2.1', 'wwl2uip_user_not_allowed_late' ],
+			[ [ '192.0.2.2', '192.0.2.0/24' ], '192.0.2.1', 'wwl2uip_user_allowed' ],
 		];
 	}
 

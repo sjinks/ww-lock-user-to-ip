@@ -47,10 +47,16 @@ final class Plugin {
 	 * @return void
 	 */
 	public function wp_login( $user_login, WP_User $user ): void {
-		$cur   = inet_pton( Utils::get_server_var( 'REMOTE_ADDR' ) );
+		$cur   = Utils::get_server_var( 'REMOTE_ADDR' );
 		$ips   = self::get_allowed_ips( $user );
-		$ips   = array_map( 'inet_pton', $ips );
-		$found = empty( $ips ) || in_array( $cur, $ips, true );
+		$found = empty( $ips );
+
+		foreach ( $ips as $ip ) {
+			if ( IP_Range::contains( $ip, $cur ) ) {
+				$found = true;
+				break;
+			}
+		}
 
 		if ( ! $found ) {
 			do_action( 'wwl2uip_user_not_allowed', $user );
