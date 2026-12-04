@@ -3,6 +3,7 @@
  * Plugin Name: WW Lock User to IP
  * Plugin URI:
  * Description: Locks a user to specific IP addresses
+ * Requires PHP: 8.3
  * Version: 3.0.1
  * Author: Volodymyr Kolesnykov
  * Author URI: https://wildwolf.name/
