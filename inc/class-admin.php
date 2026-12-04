@@ -33,7 +33,7 @@ final class Admin {
 	}
 
 	public static function is_valid_ip( string $ip ): bool {
-		return ! empty( $ip ) && false !== inet_pton( $ip );
+		return IP_Range::is_valid( $ip );
 	}
 
 	/**
