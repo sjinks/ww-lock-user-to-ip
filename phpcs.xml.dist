@@ -17,6 +17,6 @@
 	</rule>
 	<rule ref="WordPress-Extra"/>
 
-	<config name="testVersion" value="8.1-"/>
+	<config name="testVersion" value="8.3-"/>
 	<config name="minimum_supported_wp_version" value="6.0"/>
 </ruleset>
