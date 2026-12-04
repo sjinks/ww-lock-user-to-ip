@@ -2,6 +2,11 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+/**
+ * WP_TESTS_DIR is trusted configuration for the test runner.
+ *
+ * @psalm-taint-escape include
+ */
 $_tests_dir = (string) getenv( 'WP_TESTS_DIR' );
 
 if ( ! $_tests_dir ) {
