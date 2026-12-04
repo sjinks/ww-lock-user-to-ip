@@ -1,4 +1,4 @@
-#: ../inc/class-plugin.php:80
+#: ../inc/class-plugin.php:86
 #, php-format
 msgid ""
 "User %1$s has tried to log in from %2$s\n"
@@ -6,7 +6,7 @@ msgid ""
 "Browser: %5$s\n"
 msgstr ""
 
-#: ../inc/class-plugin.php:90
+#: ../inc/class-plugin.php:96
 msgid "Suspicious login attempt"
 msgstr ""
 
@@ -19,5 +19,5 @@ msgid "Allowed IP addresses"
 msgstr ""
 
 #: ../views/profile.php:10
-msgid "One address per line"
+msgid "One IP address, range (start-end), or CIDR per line"
 msgstr ""
