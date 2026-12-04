@@ -35,6 +35,11 @@ jobs:
           - { wp: nightly, ms: 'no', php: '8.5' }
           - { wp: nightly, ms: 'yes', php: '8.5' }
 
+          - { wp: latest, ms: 'no', php: '8.6' }
+          - { wp: latest, ms: 'yes', php: '8.6' }
+          - { wp: nightly, ms: 'no', php: '8.6' }
+          - { wp: nightly, ms: 'yes', php: '8.6' }
+
     services:
       mysql:
         image: mariadb:latest
